@@ -14,8 +14,8 @@ export class PanelButtons {
     button(text, command, prefix = '#zzz') {
         return {
             text,
-            callback: `${prefix}${command}`,
-            toCallback: true,
+            input: `${prefix}${command}`,
+            send: true,
             permission: this.userId
         };
     }
