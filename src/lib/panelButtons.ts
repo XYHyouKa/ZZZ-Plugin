@@ -4,8 +4,8 @@ import settings from './settings.js'
 
 type PanelButton = {
   text: string
-  callback: string
-  toCallback: true
+  input: string
+  send: true
   permission: string
 }
 
@@ -41,8 +41,9 @@ export class PanelButtons {
   private button(text: string, command: string, prefix = '#zzz'): PanelButton {
     return {
       text,
-      callback: `${prefix}${command}`,
-      toCallback: true,
+      // 普通命令自带完整内容，不依赖 QQBot 五分钟后会清理的回调映射。
+      input: `${prefix}${command}`,
+      send: true,
       permission: this.userId
     }
   }

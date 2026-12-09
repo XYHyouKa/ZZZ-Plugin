@@ -1,0 +1,68 @@
+// Public adapter snapshot for transport regression; no runtime credentials.
+// Source: https://github.com/TimeRainStarSky/Yunzai-QQBot-Plugin/blob/8aafca2/index.js
+makeButton(data, button, style) {
+    const msg = {
+      id: ulid(),
+      render_data: {
+        label: button.text,
+        visited_label: button.clicked_text,
+        style,
+        ...button.QQBot?.render_data,
+      },
+    }
+
+    if (button.input)
+      msg.action = {
+        type: 2,
+        permission: { type: 2 },
+        data: button.input,
+        enter: button.send,
+        ...button.QQBot?.action,
+      }
+    else if (button.callback) {
+      if (config.toCallback) {
+        msg.action = {
+          type: 1,
+          permission: { type: 2 },
+          ...button.QQBot?.action,
+        }
+        if (!Array.isArray(data._ret_id)) data._ret_id = []
+        data.bot.callback[msg.id] = {
+          id: data.message_id,
+          user_id: data.user_id,
+          group_id: data.group_id,
+          message: button.callback,
+          message_id: data._ret_id,
+        }
+        setTimeout(() => delete data.bot.callback[msg.id], 300000)
+      } else {
+        msg.action = {
+          type: 2,
+          permission: { type: 2 },
+          data: button.callback,
+          enter: true,
+          ...button.QQBot?.action,
+        }
+      }
+    } else if (button.link)
+      msg.action = {
+        type: 0,
+        permission: { type: 2 },
+        data: button.link,
+        ...button.QQBot?.action,
+      }
+    else return false
+
+    if (button.permission) {
+      if (button.permission === "admin") {
+        msg.action.permission.type = 1
+      } else {
+        msg.action.permission.type = 0
+        msg.action.permission.specify_user_ids = []
+        if (!Array.isArray(button.permission)) button.permission = [button.permission]
+        for (const id of button.permission)
+          msg.action.permission.specify_user_ids.push(id.replace(`${data.self_id}${this.sep}`, ""))
+      }
+    }
+    return msg
+  }

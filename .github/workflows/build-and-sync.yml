@@ -16,11 +16,11 @@ jobs:
   build-and-sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout dev
+      - name: Checkout dev commit
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: dev
+          ref: ${{ github.sha }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -36,18 +36,25 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: Type check
+        run: pnpm check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
       - name: Build
         run: pnpm run build:src
 
       - name: Build styles
-        run: pnpm run build:css || echo "build:css failed (ignored for sync)"
+        run: pnpm run build:css
 
       - name: Prepare main worktree
         run: |
-          git fetch origin main:main || true
-          git worktree remove ../main-worktree --force || true
-          git worktree add ../main-worktree main
-          git -C ../main-worktree reset --hard origin/main
+          git fetch origin main
+          git worktree add --detach ../main-worktree origin/main
 
       - name: Sync artifacts to main
         run: |
@@ -108,7 +115,7 @@ jobs:
             exit 0
           fi
           git -C "$MAIN_ROOT" commit -m "${COMMIT_MSG}"
-          git -C "$MAIN_ROOT" push --force-with-lease origin HEAD:main
+          git -C "$MAIN_ROOT" push origin HEAD:main
 
       - name: Cleanup
         if: always()

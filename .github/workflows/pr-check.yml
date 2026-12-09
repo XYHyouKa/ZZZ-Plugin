@@ -10,6 +10,9 @@ concurrency:
   group: pr-check-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   block-main:
     runs-on: ubuntu-latest
@@ -40,11 +43,11 @@ jobs:
         with:
           node-version: 22.18.0
 
-      - name: Reject generated CSS changes
+      - name: Reject generated runtime files
         run: |
-          CHANGED=$(git diff --name-only --diff-filter=ACMR origin/${{ github.event.pull_request.base.ref }}...HEAD | grep -E '\.css$' || true)
+          CHANGED=$(git diff --name-only --diff-filter=ACMR origin/${{ github.event.pull_request.base.ref }}...HEAD | grep -E '(^dist/|\.css$)' || true)
           if [ -n "$CHANGED" ]; then
-            echo "PR 中包含生成的 CSS 文件，请修改并提交 SCSS 源码："
+            echo "PR 中包含运行产物，请修改并提交 TS/SCSS 源码："
             echo "$CHANGED"
             exit 1
           fi
@@ -60,3 +63,9 @@ jobs:
 
       - name: pnpm test
         run: pnpm test
+
+      - name: Build source
+        run: pnpm run build:src
+
+      - name: Build styles
+        run: pnpm run build:css

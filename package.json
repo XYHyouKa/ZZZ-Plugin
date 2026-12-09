@@ -15,8 +15,8 @@
     "watch:css": "sass resources:resources --watch --no-error-css",
     "check": "tsc --noEmit",
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",
-    "lint": "eslint \"src/**/*.ts\" \"src/**/*.js\"",
-    "lint:fix": "eslint \"src/**/*.ts\" \"src/**/*.js\" --fix"
+    "lint": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\"",
+    "lint:fix": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\" --fix"
   },
   "imports": {
     "#interface": "./src/@types/interface.d.ts"
