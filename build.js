@@ -19,17 +19,10 @@ async function init() {
   const tsconfig = onlySrc ? 'tsconfig.src.json' : 'tsconfig.json'
   if (!onlySrc) {
     console.log('编译 SCSS 资源……')
-    try {
-      execSync('npx sass resources:resources --update --no-error-css', { stdio: 'inherit' })
-    } catch (err) {
-      console.warn('编译 SCSS 资源异常：', err.message)
-    }
+    execSync('npx sass resources:resources --update --no-error-css', { stdio: 'inherit' })
   }
   console.log('开始编译……')
-  try {
-    execSync(`tsc -p ${tsconfig}`)
-    // eslint-disable-next-line no-empty
-  } catch { }
+  execSync(`tsc -p ${tsconfig}`, { stdio: 'inherit' })
   const files = []
   const md5 = (filePath) => crypto.createHash('md5').update(fs.readFileSync(filePath)).digest('hex')
   function copyAssets() {
