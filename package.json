@@ -13,7 +13,7 @@
     "watch": "nodemon -w src -e js,ts --exec pnpm run build",
     "watch:src": "nodemon -w src -e js,ts --exec pnpm run build:src",
     "watch:css": "sass resources:resources --watch --no-error-css",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit --incremental false",
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",
     "lint": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\"",
     "lint:fix": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\" --fix"
