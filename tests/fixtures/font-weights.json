@@ -1,0 +1,646 @@
+{
+  "basis": {
+    "dev": "d2be2b119f4a2254e51c25431286c37d566f6425",
+    "main": "811edf1ecd6dfca1f099a93c754ccf85ff00a522",
+    "font_version": "9.00.00"
+  },
+  "status": "implemented",
+  "scope": "semantic component assignments when applying WenHei; not a blind replacement of every node or numeric font",
+  "css_weight_mapping": {
+    "55W": 500,
+    "65W": 600,
+    "75W": 700,
+    "85W": 800
+  },
+  "notes": [
+    "CSS pixel sizes before renderer scaling; hierarchy from actual CSS and synthetic static template DOM",
+    "Preserve existing dedicated tttgbnumber use; listed WenHei weight is the Chinese fallback there",
+    "Explicitly handle strong/b because current skills and cinema set normal weight and rely on switching to zzz for emphasis",
+    "Do not alter bitmap rank-icon assets via font changes; only actual rank-text is font content",
+    "Unlisted decorative text and ordinary numeric typography are not automatically replaced",
+    "Use official v9 OS/2 weight classes 500/600/700/800 for font-face registration; existing CSS weight values must be adjusted to the selected actual font rather than assumed unchanged."
+  ],
+  "assignments": [
+    {
+      "page": "panel/card",
+      "element": "role_name",
+      "selector": ".card .basic .info .char_info .base .name",
+      "css_size": "28.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "panel/card",
+      "element": "weapon_name",
+      "selector": ".card .basic .info .weapon_info .info .base .name",
+      "css_size": "27.648px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/card",
+      "element": "property_label",
+      "selector": ".card .basic .info .property_info .properties .label",
+      "css_size": "18.72px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/card",
+      "element": "property_detail",
+      "selector": ".card .basic .info .property_info .properties .value-detail",
+      "css_size": "15.84px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/card",
+      "element": "property_heading",
+      "selector": ".card .property_info .special-title .content",
+      "css_size": "25.92px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/card",
+      "element": "drive_heading",
+      "selector": ".card .other > .title .special-title .content",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "panel/card",
+      "element": "drive_name",
+      "selector": ".card .equip-list .box .name",
+      "css_size": "24px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/card",
+      "element": "drive_substat_label",
+      "selector": ".card .equip-list .properties:not(.main) .label",
+      "css_size": "16.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/card",
+      "element": "drive_main_label",
+      "selector": ".card .equip-list .properties.main .label",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/card",
+      "element": "damage_header",
+      "selector": ".card .damagelist .dmg-tr:first-child .dmg-td",
+      "css_size": "23.76px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/card",
+      "element": "damage_body",
+      "selector": ".card .damagelist .dmg-tr:not(:first-child) .dmg-td",
+      "css_size": "21.6px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/card",
+      "element": "damage_tip",
+      "selector": ".card .damagelist .info-tr",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/damage",
+      "element": "role_name",
+      "selector": ".damage .char_info .name",
+      "css_size": "28.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "panel/damage",
+      "element": "weapon_name",
+      "selector": ".damage .weapon_info .name",
+      "css_size": "27.648px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/damage",
+      "element": "table_header",
+      "selector": ".damage .data-list .tr:first-child .td",
+      "css_size": "23.76px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/damage",
+      "element": "table_body",
+      "selector": ".damage .data-list .tr:not(:first-child) .td",
+      "css_size": "21.6px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/damage",
+      "element": "current_skill",
+      "selector": ".damage .damage-list .dmg-tr.current .dmg-td:nth-child(2)",
+      "css_size": "21.6px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "panel/damage",
+      "element": "table_tip",
+      "selector": ".damage .data-list .info-tr",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "panel/list",
+      "element": "list_name",
+      "selector": ".panel > .list .item .name span",
+      "css_size": "16.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/list",
+      "element": "count",
+      "selector": ".panel > .info .count",
+      "css_size": "23.52px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/list",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "20.16px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/refresh",
+      "element": "list_name",
+      "selector": ".panel > .list .item .name span",
+      "css_size": "16.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "panel/refresh",
+      "element": "count",
+      "selector": ".panel > .info .count",
+      "css_size": "23.52px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "proficiency/index",
+      "element": "weapon_name",
+      "selector": ".list .item .content .weapon_info .base .name",
+      "css_size": "14.4px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "proficiency/index",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "25.92px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "skills/index",
+      "element": "role_name",
+      "selector": ".char-info .name .simple",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "skills/index",
+      "element": "description",
+      "selector": ".char-info .description",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "skills/index",
+      "element": "skill_name",
+      "selector": ".skills .skill .description .info .name",
+      "css_size": "33.6px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "skills/index",
+      "element": "section_title",
+      "selector": ".skills .skill .description .info .item .title",
+      "css_size": "28.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "skills/index",
+      "element": "paragraph",
+      "selector": ".skills .content.no-zzz-font",
+      "css_size": "24px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "skills/index",
+      "element": "paragraph_strong",
+      "selector": ".skills .content.no-zzz-font strong",
+      "css_size": "24px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "skills/index",
+      "element": "table_cell",
+      "selector": ".skills .tb-td",
+      "css_size": "19.44px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "cinema/index",
+      "element": "role_name",
+      "selector": ".char-info .name .simple",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "cinema/index",
+      "element": "title",
+      "selector": ".cinema .title",
+      "css_size": "32px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "cinema/index",
+      "element": "subtitle",
+      "selector": ".cinema .subtitle",
+      "css_size": "24px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "cinema/index",
+      "element": "section_title",
+      "selector": ".cinema .section-title",
+      "css_size": "24px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "cinema/index",
+      "element": "paragraph",
+      "selector": ".cinema .section-content",
+      "css_size": "20.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "cinema/index",
+      "element": "paragraph_strong",
+      "selector": ".cinema .section-content strong",
+      "css_size": "20.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "help/index",
+      "element": "main_title",
+      "selector": ".special-title .content",
+      "css_size": "43.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800
+    },
+    {
+      "page": "help/index",
+      "element": "module_title",
+      "selector": ".part > .title",
+      "css_size": "28.8px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "help/index",
+      "element": "item_name",
+      "selector": ".part .item .name",
+      "css_size": "23.04px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "help/index",
+      "element": "command",
+      "selector": ".commands .command",
+      "css_size": "17.28px",
+      "current_css_weight": "500",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "help/index",
+      "element": "description",
+      "selector": ".part .item .desc",
+      "css_size": "15.36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "help/version",
+      "element": "main_title",
+      "selector": ".special-title .content",
+      "css_size": "43.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800
+    },
+    {
+      "page": "help/version",
+      "element": "paragraph",
+      "selector": ".content.no-zzz-font",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "zenkov/index",
+      "element": "main_title",
+      "selector": ".hollow-zero-title",
+      "css_size": "48px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800
+    },
+    {
+      "page": "zenkov/index",
+      "element": "section_title",
+      "selector": ".section-title",
+      "css_size": "31.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "zenkov/index",
+      "element": "season_level",
+      "selector": ".season-level-num",
+      "css_size": "62.4px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800
+    },
+    {
+      "page": "zenkov/index",
+      "element": "rank_badge",
+      "selector": ".rank-text",
+      "css_size": "20.4px",
+      "current_css_weight": "900",
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800
+    },
+    {
+      "page": "zenkov/index",
+      "element": "map_name",
+      "selector": ".map-name",
+      "css_size": "24px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "zenkov/index",
+      "element": "map_header",
+      "selector": ".map-table-header",
+      "css_size": "21.6px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "zenkov/index",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "zenkov/detail",
+      "element": "map_name",
+      "selector": ".records-list .map-name",
+      "css_size": "26.4px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "zenkov/detail",
+      "element": "result",
+      "selector": ".records-list .result-text",
+      "css_size": "30px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "zenkov/detail",
+      "element": "time",
+      "selector": ".record-time",
+      "css_size": "20.4px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "zenkov/detail",
+      "element": "rank_badge",
+      "selector": ".rank-badge",
+      "css_size": "15.6px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "zenkov/detail",
+      "element": "gains",
+      "selector": ".gains-list__desc",
+      "css_size": "18.72px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "holoBoss/index",
+      "element": "main_title",
+      "selector": ".overview .header-top .title",
+      "css_size": "33.6px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "holoBoss/index",
+      "element": "overview_value",
+      "selector": ".overview .col .value",
+      "css_size": "40.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "holoBoss/index",
+      "element": "item_name",
+      "selector": ".item-card .content .name",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "holoBoss/index",
+      "element": "rank_badge",
+      "selector": ".rank-text",
+      "css_size": "19.968px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "holoBoss/index",
+      "element": "tips",
+      "selector": ".tips",
+      "css_size": "19.2px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "55W",
+      "recommended_css_weight": 500
+    },
+    {
+      "page": "rank/holoBoss/index",
+      "element": "main_title",
+      "selector": ".special-title .content",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "rank/holoBoss/index",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "rank/holoBoss/index",
+      "element": "item_name",
+      "selector": ".name",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "card/index",
+      "element": "section_title",
+      "selector": ".special-title .content",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "card/index",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    },
+    {
+      "page": "note/index",
+      "element": "section_title",
+      "selector": ".special-title .content",
+      "css_size": "36px",
+      "current_css_weight": "400",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "note/index",
+      "element": "nickname",
+      "selector": ".nickname",
+      "css_size": "28.8px",
+      "current_css_weight": "700",
+      "recommended_wenhei_weight": "65W",
+      "recommended_css_weight": 600
+    }
+  ]
+}

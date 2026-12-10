@@ -1,0 +1,10 @@
+// Chinese glyphs only: Latin letters, ASCII digits and symbols retain their original font.
+@mixin wenhei($weight, $stack: null) {
+  @if $stack {
+    font-family: 'ZZZ-WenHei', $stack, 'HYWenHei-55W', sans-serif;
+  } @else {
+    font-family: 'ZZZ-WenHei', var(--zzz-font-stack, 'zzz', 'tttgbnumber', 'HYWenHei-55W', sans-serif);
+  }
+  font-weight: $weight;
+  font-synthesis: none;
+}

@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .card {
   margin: 0 1em;
   padding-top: 1em;
@@ -311,4 +313,21 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.overview .header-top .title {
+  @include fonts.wenhei(700);
+}
+.overview .col .value {
+  @include fonts.wenhei(700);
+}
+.item-card .content .name {
+  @include fonts.wenhei(700);
+}
+.rank-text {
+  @include fonts.wenhei(700);
+}
+.tips {
+  @include fonts.wenhei(500);
 }

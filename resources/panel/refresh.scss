@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .container {
   background-image: url('./images/bg1.jpg');
   background-size: cover;
@@ -168,4 +170,15 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.panel > .list .item .name span {
+  @include fonts.wenhei(600);
+}
+.panel > .info .count {
+  @include fonts.wenhei(600);
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(600);
 }

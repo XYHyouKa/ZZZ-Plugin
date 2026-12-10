@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .container {
   padding-top: 3em;
 }
@@ -132,4 +134,12 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.special-title .content {
+  @include fonts.wenhei(700);
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(600);
 }

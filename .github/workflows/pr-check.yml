@@ -69,3 +69,37 @@ jobs:
 
       - name: Build styles
         run: pnpm run build:css
+
+      - name: Prepare official fonts and Chromium
+        run: |
+          pnpm fonts
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Render original templates before change
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FONT_BASELINE: '1'
+          FONT_RESOURCES: output/fonts/before-source/resources
+          FONT_OUTPUT: output/fonts/before
+        run: |
+          mkdir -p output/fonts/before-source
+          git archive "$BASE_SHA" resources | tar -x -C output/fonts/before-source
+          pnpm exec sass output/fonts/before-source/resources:output/fonts/before-source/resources --no-error-css
+          pnpm test:fonts
+
+      - name: Verify real template fonts after change
+        run: pnpm test:fonts
+
+      - name: Upload template comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: font-template-comparison
+          path: |
+            output/fonts/before/*.png
+            output/fonts/before/verification.json
+            output/fonts/after/*.png
+            output/fonts/after/verification.json
+            output/fonts/index.html
+            output/fonts/comparison-preview.png
+          retention-days: 14

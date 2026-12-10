@@ -3,6 +3,7 @@ import { configPath, dataPath, appPath, resourcesPath, pluginPath } from './dist
 import { migrateLegacyData } from './dist/lib/migrateData.js'
 import path from 'path'
 import fs from 'fs'
+import { ensureFonts } from './scripts/fonts.mjs'
 
 try {
   await import('source-map-support/register.js')
@@ -17,6 +18,12 @@ logger.info('Created By ZZZure Project (MIHOMO)')
 logger.info('*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*')
 
 migrateLegacyData()
+
+try {
+  await ensureFonts()
+} catch (err) {
+  logger.warn('[ZZZ-Plugin] 官方文黑字体缓存未就绪，暂使用后备字体；可运行 pnpm fonts 重试：', err.message)
+}
 
 const coreCss = path.join(resourcesPath, 'panel/card.css')
 if (!fs.existsSync(coreCss)) {

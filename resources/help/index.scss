@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .special-title {
   padding: 0;
   font-size: 1.2em;
@@ -148,4 +150,21 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.special-title .content {
+  @include fonts.wenhei(800);
+}
+.part > .title {
+  @include fonts.wenhei(700);
+}
+.part .item .name {
+  @include fonts.wenhei(600);
+}
+.commands .command {
+  @include fonts.wenhei(600, 'tttgbnumber');
+}
+.card .part .list .item .desc {
+  @include fonts.wenhei(500, 'tttgbnumber');
 }

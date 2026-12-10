@@ -1,3 +1,5 @@
+@use '../../common/style/fonts' as fonts;
+
 body {
   width: 2200px;
 }
@@ -243,4 +245,15 @@ body {
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.special-title .content {
+  @include fonts.wenhei(700);
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(700);
+}
+.name {
+  @include fonts.wenhei(700);
 }

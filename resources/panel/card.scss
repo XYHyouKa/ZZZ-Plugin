@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .card {
   padding-top: 0.8em;
   overflow: hidden;
@@ -940,4 +942,42 @@
   margin-top: -3.3em;
   position: relative;
   z-index: 5;
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.card .basic .info .char_info .base .name {
+  @include fonts.wenhei(700);
+}
+.card .basic .info .weapon_info .info .base .name {
+  @include fonts.wenhei(600);
+}
+.card .basic .info .property_info .properties .label {
+  @include fonts.wenhei(500);
+}
+.card .basic .info .property_info .properties .value-detail {
+  @include fonts.wenhei(500, 'tttgbnumber');
+}
+.card .property_info .special-title .content {
+  @include fonts.wenhei(600);
+}
+.card .other > .title .special-title .content {
+  @include fonts.wenhei(700);
+}
+.card .equip-list .box .name {
+  @include fonts.wenhei(600);
+}
+.card .equip-list .properties:not(.main) .label {
+  @include fonts.wenhei(500);
+}
+.card .equip-list .properties.main .label {
+  @include fonts.wenhei(500);
+}
+.card .damagelist .dmg-tr:first-child .dmg-td {
+  @include fonts.wenhei(600);
+}
+.card .damagelist .dmg-tr:not(:first-child) .dmg-td {
+  @include fonts.wenhei(500);
+}
+.card .damagelist .info-tr {
+  @include fonts.wenhei(500, 'tttgbnumber');
 }
