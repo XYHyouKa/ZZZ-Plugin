@@ -15,8 +15,11 @@
     "watch:css": "sass resources:resources --watch --no-error-css",
     "check": "tsc --noEmit --incremental false",
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",
-    "lint": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\"",
-    "lint:fix": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\" --fix"
+    "lint": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\" \"scripts/**/*.mjs\"",
+    "lint:fix": "eslint \"src/**/*.ts\" \"src/**/*.js\" build.js \"tests/**/*.mjs\" \"scripts/**/*.mjs\" --fix",
+    "fonts": "node scripts/fonts.mjs",
+    "test:fonts": "node --experimental-vm-modules scripts/render-fonts.mjs",
+    "test:drives": "node --experimental-vm-modules scripts/render-drive-cards.mjs"
   },
   "imports": {
     "#interface": "./src/@types/interface.d.ts"
@@ -49,6 +52,8 @@
     "nodemon": "^3.1.11",
     "sass": "^1.97.3",
     "typescript": "^5.9.3",
-    "yaml": "^2.8.0"
+    "yaml": "^2.8.0",
+    "art-template": "4.13.4",
+    "playwright": "1.58.2"
   }
 }

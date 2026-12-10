@@ -24,7 +24,8 @@ jobs:
           exit 1
 
   validate:
-    runs-on: ubuntu-latest
+    # Match the OS supported by the pinned browser tooling instead of following runner upgrades.
+    runs-on: ubuntu-24.04
     if: ${{ github.event.pull_request.base.ref != 'main' }}
     steps:
       - name: Checkout
@@ -69,3 +70,66 @@ jobs:
 
       - name: Build styles
         run: pnpm run build:css
+
+      - name: Prepare official fonts and Chromium
+        run: |
+          pnpm fonts
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Render original templates before change
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FONT_BASELINE: '1'
+          FONT_RESOURCES: output/fonts/before-source/resources
+          FONT_OUTPUT: output/fonts/before
+        run: |
+          mkdir -p output/fonts/before-source
+          git archive "$BASE_SHA" resources | tar -x -C output/fonts/before-source
+          pnpm exec sass output/fonts/before-source/resources:output/fonts/before-source/resources --no-error-css
+          pnpm test:fonts
+
+      - name: Render first font revision for comparison
+        env:
+          FONT_BASELINE: '1'
+          FONT_RESOURCES: output/fonts/review-before-source/resources
+          FONT_OUTPUT: output/fonts/review-before
+        run: |
+          mkdir -p output/fonts/review-before-source
+          git archive 0760c1d9d6f55d63e112ab2aed6f0fc15873653d resources | tar -x -C output/fonts/review-before-source
+          cp resources/common/fonts/HYWenHei-*W.ttf output/fonts/review-before-source/resources/common/fonts/
+          pnpm exec sass output/fonts/review-before-source/resources:output/fonts/review-before-source/resources --no-error-css
+          pnpm test:fonts
+
+      - name: Verify real template fonts and generate comparisons
+        run: pnpm test:fonts
+
+      - name: Verify drive card layout and edge cases
+        run: pnpm test:drives
+
+      - name: Upload template comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: font-template-comparison
+          path: |
+            output/fonts/before/*.png
+            output/fonts/before/verification.json
+            output/fonts/after/*.png
+            output/fonts/after/verification.json
+            output/fonts/review-before/*.png
+            output/fonts/review-before/verification.json
+            output/fonts/index.html
+            output/fonts/review.html
+            output/fonts/comparison-preview.png
+          retention-days: 14
+
+      - name: Upload drive card comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-card-comparison
+          path: |
+            output/playwright/drive-card-trial/*.png
+            output/playwright/drive-card-trial/index.html
+            output/playwright/drive-card-trial/verification.json
+          retention-days: 14

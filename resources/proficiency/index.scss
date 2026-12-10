@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .user-info {
   margin: 0 2em;
   font-size: 0.9em;
@@ -343,4 +345,12 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.list .item .content .weapon_info .base .name {
+  @include fonts.wenhei(600);
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(600);
 }

@@ -118,6 +118,23 @@ export class Equip {
     this.suit_icon = result
   }
 
+  /** 卡片标题将套装名和槽位分别排版，兼容名字中已包含 [n] 的来源。 */
+  get suit_name() {
+    return this.equip_suit?.name || this.name.replace(/\s*\[\d+\]\s*$/, '')
+  }
+
+  get has_score() {
+    return typeof this.score === 'number' && Number.isFinite(this.score)
+  }
+
+  /** 展示现有评分口径的加权词条数，包含初始词条，不改变评分计算。 */
+  get effective_count(): number | false {
+    if (!this.has_score) return false
+    if (this.properties.some(prop => !Number.isInteger(prop.count) || prop.count < 0 || !Number.isFinite(prop.base_score))) return false
+    const count = this.properties.reduce((total, prop) => total + (prop.count + 1) * prop.base_score, 0)
+    return Number.isFinite(count) ? Number(count.toFixed(2)) : false
+  }
+
   /**
    * 获取装备属性分数
    * @param weight 权重

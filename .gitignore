@@ -9,6 +9,8 @@ config/**/*.*
 data/**/*.*
 
 /node_modules
+/resources/common/fonts/HYWenHei-*W.ttf
+/output/
 /dist
 /test
 pnpm-lock.yaml

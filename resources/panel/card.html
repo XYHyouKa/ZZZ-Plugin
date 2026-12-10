@@ -265,7 +265,7 @@
     <div class="title">
       <% include(sys.specialTitle, {en: 'METAL' , cn: '驱动盘信息' }) %>
     </div>
-    {{if charData.equip_score}}
+    {{if charData.scoreWeight && charData.equip_final.some(equip => equip && equip.has_score)}}
     <div class="equip-stats">
       <div class="box1">
         <div class="equip-score {{charData.equip_comment}}">
@@ -302,66 +302,68 @@
     </div>
     {{/if}}
     <div class="equip-list">
-      {{each charData.equip_final equip}}
+      {{set slots = [1, 2, 3, 4, 5, 6]}}
+      {{each slots slot}}
+      {{set equip = charData.equip_final[slot - 1]}}
       {{if equip}}
-      <div class="box">
-        <div class="icon">
-          <img src="{{equip.suit_icon}}" alt="">
-        </div>
-        <div class="info">
-          <div class="level">等级{{equip.level}}</div>
-          <div class="rarity-icon {{equip.rarity}}"></div>
-        </div>
-        <div class="name">{{equip.name}}</div>
-        {{if typeof equip.score === 'number'}}
-        <div class="score {{equip.comment}}">
-          <div class="comment">{{equip.comment}}</div>
-          <div class="value">{{equip.score.toFixed(2)}}</div>
-        </div>
-        {{/if}}
-        <div class="property-list">
-
-          {{each equip.main_properties prop}}
-          <div class="properties main">
-            <div class="prop-icon {{prop.classname}}"></div>
-            <div class="label yellow">{{prop.short_name}}</div>
-            <div class="value">{{prop.base}}</div>
-          </div>
-          {{/each}}
-
-          {{each equip.properties prop}}
-          <div class="properties">
-            <div class="prop-icon {{prop.classname}}"></div>
-            {{if prop.base_score !== false}}
-            <div class="label yellow hit{{(prop.base_score * 100 - (prop.base_score * 100 % 25)).toFixed(0)}}">
-              {{else}}
-                <div class="label yellow">
-                  {{/if}}
-
-                  {{prop.property_name}}
-                </div>
-                {{if prop.count}}
-                <div class="count">
-                  <% for(let i=1 ; i <=prop.count ; i++) { %>
-                    <span></span>
-                    <% } %>
-                </div>
-                {{/if}}
-                <div class="value">{{prop.base}}</div>
+      <div class="box" data-slot="{{slot}}">
+        <div class="drive-head">
+          <div class="drive-identity">
+            <div class="name">{{equip.suit_name}} <span class="slot">[{{slot}}]</span></div>
+            <div class="drive-meta">
+              <div class="rarity-icon {{equip.rarity}}" title="装备品质 {{equip.rarity}}"></div>
+              <span class="level">Lv.{{equip.level}}</span>
+              {{if typeof equip.effective_count === 'number'}}
+              <span class="effective-count">有效词条 <b>{{equip.effective_count}}</b></span>
+              {{/if}}
             </div>
-            {{/each}}
+          </div>
+          <div class="icon">
+            {{if equip.suit_icon}}<img src="{{equip.suit_icon}}" alt="">{{/if}}
+          </div>
+        </div>
+        {{if equip.has_score}}
+        <div class="score {{equip.comment}}">
+          <div class="score-grade"><span class="score-label">评分</span><span class="comment">{{equip.comment}}</span></div>
+          <div class="score-number">
+            <div class="value">{{equip.score.toFixed(2)}}<span class="unit">分</span></div>
           </div>
         </div>
         {{else}}
-          <div class="box empty">
-            <div class="icon">
-            </div>
+        <div class="score unrated"><span class="score-label">评分</span><span class="unrated-text">暂无评分</span></div>
+        {{/if}}
+        <div class="property-list">
+          {{each equip.main_properties prop}}
+          <div class="properties main">
+            <div class="prop-icon {{prop.classname}}"></div>
+            <div class="label">{{prop.short_name}}</div>
+            <div class="value">{{prop.base}}</div>
           </div>
-          {{/if}}
-
           {{/each}}
-
+          <div class="sub-properties">
+            {{each equip.properties prop}}
+            <div class="properties {{equip.has_score ? (prop.base_score >= 1 ? 'great' : (prop.base_score >= 0.75 ? 'good' : (prop.base_score > 0 ? 'useful' : 'useless'))) : 'neutral'}}">
+              <div class="prop-icon {{prop.classname}}"></div>
+              <div class="stat-label">
+                <span class="label">{{prop.property_name}}</span>
+                {{if prop.count > 0}}<span class="count">+{{prop.count}}</span>{{/if}}
+              </div>
+              <div class="value">{{prop.base}}</div>
+            </div>
+            {{/each}}
+            {{if !equip.properties.length}}<div class="no-properties">暂无副属性</div>{{/if}}
+          </div>
+        </div>
       </div>
+      {{else}}
+      <div class="box empty" data-slot="{{slot}}">
+        <div class="empty-slot">[{{slot}}]</div>
+        <div class="empty-disc"></div>
+        <div class="empty-label">未装备</div>
+      </div>
+      {{/if}}
+      {{/each}}
+    </div>
 
       {{set damages = charData?.damages}}
       {{set showInPanelBuffs = charData?.showInPanelBuffs}}

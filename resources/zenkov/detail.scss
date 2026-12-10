@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 @import './index.scss';
 
 // 详细战绩记录样式
@@ -255,4 +257,21 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.records-list .map-name {
+  @include fonts.wenhei(700);
+}
+.records-list .result-text {
+  @include fonts.wenhei(700);
+}
+.record-time {
+  @include fonts.wenhei(500);
+}
+.rank-badge {
+  @include fonts.wenhei(700);
+}
+.gains-list__desc {
+  @include fonts.wenhei(500);
 }
