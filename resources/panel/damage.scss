@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .damage {
   padding-top: 0.8em;
   overflow: hidden;
@@ -581,4 +583,24 @@
   margin-top: -3.3em;
   position: relative;
   z-index: 5;
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.damage .char_info .name {
+  @include fonts.display();
+}
+.damage .weapon_info .name {
+  @include fonts.wenhei(600);
+}
+.damage .data-list .tr:first-child .td {
+  @include fonts.wenhei(600);
+}
+.damage .data-list .tr:not(:first-child) .td {
+  @include fonts.wenhei(500);
+}
+.damage .damage-list .dmg-tr.current .dmg-td:nth-child(2) {
+  @include fonts.wenhei(700);
+}
+.damage .data-list .info-tr {
+  @include fonts.wenhei(500, 'tttgbnumber');
 }

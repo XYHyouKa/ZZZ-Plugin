@@ -495,364 +495,431 @@
   background-clip: text;
   color: transparent;
 }
+.card .equip-score, .card .equip-list .score {
+  --score-rgb: 177, 181, 187;
+}
+.card .equip-score.B, .card .equip-list .score.B {
+  --score-rgb: 142, 172, 200;
+}
+.card .equip-score.A, .card .equip-list .score.A {
+  --score-rgb: 180, 155, 210;
+}
+.card .equip-score.S, .card .equip-list .score.S {
+  --score-rgb: 211, 189, 158;
+}
+.card .equip-score.SS, .card .equip-list .score.SS {
+  --score-rgb: 222, 197, 120;
+}
+.card .equip-score.SSS, .card .equip-list .score.SSS {
+  --score-rgb: 238, 179, 91;
+}
+.card .equip-score.ACE, .card .equip-list .score.ACE {
+  --score-rgb: 255, 173, 94;
+}
+.card .equip-score.MAX, .card .equip-list .score.MAX {
+  --score-rgb: 255, 207, 101;
+}
 .card .equip-stats {
-  display: flex;
-  padding: 0 1.8em;
-  height: 7.5em;
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  margin: 0 24px 20px;
+  padding: 16px;
+  background: rgba(24, 24, 24, 0.94);
+  border: 1px solid #424242;
+  border-radius: 12px;
 }
 .card .equip-stats .box1 {
-  width: 30%;
-  border: #707070 solid;
-  border-width: 0.2em 0 0.2em 0.2em;
-  border-radius: 0.6em 0 0 0.6em;
-}
-.card .equip-stats .box1 .equip-score {
-  height: 80%;
-  border: #707070 solid;
-  border-width: 0 0 0.1em 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.card .equip-stats .box1 .equip-score .comment-box {
-  font-size: 1.2em;
-  width: 2.8em;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  aspect-ratio: 1;
-  border-radius: 25%;
-  background-color: rgba(32, 32, 32, 0.4);
-  box-shadow: 0 0 1em rgba(0, 0, 0, 0.4);
-  border: 0.2em solid rgb(116, 116, 116);
-  position: relative;
-  z-index: 1;
-}
-.card .equip-stats .box1 .equip-score .value {
-  border: 0.1em solid rgb(155, 155, 155);
-  border-left: none;
-  padding: 0.1em 0.3em;
-  margin-left: -0.1em;
-  border-radius: 0 0.4em 0.4em 0;
-}
-.card .equip-stats .box1 .equip-score .value .subt {
-  font-size: 0.8em;
-}
-.card .equip-stats .box1 .weight-rule {
-  height: 20%;
-  font-size: 0.8em;
-  color: #aaa;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-.card .equip-stats .box2 {
-  width: 70%;
-  border: #707070 solid;
-  border-width: 0.2em;
-  border-radius: 0 0.6em 0.6em 0;
-}
-.card .equip-stats .box2 .property-stats {
-  height: 80%;
-  border: #707070 solid;
-  border-width: 0 0 0.125em 0;
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
-  font-size: 0.8em;
-  align-items: center;
-  overflow: hidden;
+  justify-content: center;
+  gap: 9px;
 }
-.card .equip-stats .box2 .property-stats .stat-item {
-  width: 33.33%;
-  height: 33.33%;
-  padding: 0 0.2em;
-  position: relative;
+.card .equip-stats .equip-score {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+.card .equip-stats .comment-box {
+  font-size: 25px;
+}
+.card .equip-stats .comment {
+  color: rgb(var(--score-rgb));
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.card .equip-stats .value {
+  font-size: 30px;
+  color: #efefef;
   white-space: nowrap;
-  color: #eee;
-  border: #707070 0.1em solid;
 }
-.card .equip-stats .box2 .property-stats .stat-item:nth-child(7) {
-  border-radius: 0 0.4em 0 0;
+.card .equip-stats .subt {
+  font-size: 13px;
+  margin-left: 4px;
+  color: #a0a0a0;
 }
-.card .equip-stats .box2 .property-stats .stat-item:nth-child(3n) {
-  border: #707070 solid;
-  border-width: 0.1em 0.1em 0 0.1em;
+.card .equip-stats .weight-rule {
+  font-size: 13px;
+  color: #a9a9a9;
 }
-.card .equip-stats .box2 .property-stats .stat-item.great {
-  color: rgb(249, 189, 64);
+.card .equip-stats .box2 {
+  min-width: 0;
 }
-.card .equip-stats .box2 .property-stats .stat-item.good {
-  color: rgb(238, 207, 139);
+.card .equip-stats .property-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
-.card .equip-stats .box2 .property-stats .stat-item.useless {
-  color: #999999;
+.card .equip-stats .stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #d4d4d4;
+  font-size: 12px;
+  white-space: nowrap;
 }
-.card .equip-stats .box2 .property-stats .stat-item span.title {
-  padding-left: 0.1em;
-  text-align: left;
-  width: 48%;
+.card .equip-stats .stat-item.great {
+  color: #eec05c;
 }
-.card .equip-stats .box2 .property-stats .stat-item span.title span.count {
-  display: inline-block;
-  text-align: center;
-  background-color: black;
-  width: 1.6em;
-  height: 1.6em;
-  border: #696969 0.15em solid;
-  border-radius: 0.4em;
+.card .equip-stats .stat-item.good {
+  color: #d8c59c;
 }
-.card .equip-stats .box2 .property-stats .stat-item span.value {
-  padding-right: 0.2em;
-  width: 52%;
-  overflow: hidden;
+.card .equip-stats .stat-item.useless {
+  color: #929292;
+}
+.card .equip-stats .stat-item .title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.card .equip-stats .stat-item .count {
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  font-size: 13px;
+}
+.card .equip-stats .stat-item .value {
+  font-size: 12px;
+  color: inherit;
+}
+.card .equip-stats .useful-stats {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #aaa;
   text-align: right;
 }
-.card .equip-stats .box2 .useful-stats {
-  height: 20%;
-  font-size: 0.8em;
-  color: #aaa;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border: #707070 solid;
-  border-width: 0 0.1em 0 0.1em;
-}
 .card .equip-list {
-  width: 100%;
   display: grid;
-  gap: 1em;
-  grid-template-columns: repeat(auto-fill, minmax(30%, 1fr));
-  padding: 0 1.8em;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 14px;
+  padding: 0 24px;
+  margin-top: 18px;
   align-items: stretch;
-  margin-top: 1em;
-  overflow: hidden;
 }
 .card .equip-list .box {
-  border-image-source: url("./images/equip_bg.png");
-  border-image-slice: 190 90 110 170 fill;
-  border-image-width: 5.7em 2.7em 3.3em 5.1em;
-  border-image-outset: 1.8em 1.5em 1.8em 1.5em;
-  border-image-repeat: stretch stretch;
-  position: relative;
-  margin-top: 1.3em;
-  padding-bottom: 1em;
-  min-height: 10em;
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+  min-width: 0;
+  overflow: hidden;
+  background: #191919;
+  border: 1px solid #454545;
+  border-radius: 11px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  font-size: 15px;
 }
-.card .equip-list .box.empty::after {
+.card .equip-list .drive-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 66px;
+  align-items: center;
+  gap: 8px;
+  height: 74px;
+  padding: 7px 14px;
+  background: #2a2a2a;
+  border-bottom: 1px solid #343434;
+}
+.card .equip-list .drive-head::after {
   content: "";
   position: absolute;
-  width: 2.5em;
-  height: 2.5em;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-image: url("./images/empty_equip_07.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-.card .equip-list .box:nth-child(1)::before {
-  content: "01";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box:nth-child(2)::before {
-  content: "02";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box:nth-child(3)::before {
-  content: "03";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box:nth-child(4)::before {
-  content: "04";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box:nth-child(5)::before {
-  content: "05";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box:nth-child(6)::before {
-  content: "06";
-  position: absolute;
-  font-size: 2em;
-  left: 50%;
-  top: -0.85em;
-  transform: translate(-50%, 0);
-  z-index: -1;
-}
-.card .equip-list .box .icon {
-  width: 2.7em;
-  aspect-ratio: 1;
-  position: relative;
-  left: -0.9em;
-  top: -1.2em;
-  background-color: rgb(0, 0, 0);
-  background-image: url("./images/empty_equip_03.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  top: 10px;
+  right: 10px;
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
+  background: #2a2a2a;
+  box-shadow: 0 1px 0 #343434;
+  pointer-events: none;
 }
-.card .equip-list .box .icon img {
+.card .equip-list .drive-identity {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.card .equip-list .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #d2d2d2;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.card .equip-list .name .slot {
+  white-space: nowrap;
+  color: #aaa;
+}
+.card .equip-list .drive-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: #a2a2a2;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.card .equip-list .drive-meta .rarity-icon {
+  width: 15px;
+  flex: 0 0 15px;
+}
+.card .equip-list .drive-meta .level {
+  color: #bbb;
+}
+.card .equip-list .drive-meta .effective-count {
+  margin-left: 1px;
+}
+.card .equip-list .drive-meta b {
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  font-weight: normal;
+  color: #d0d0d0;
+}
+.card .equip-list .icon {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #202020;
+}
+.card .equip-list .icon img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
-.card .equip-list .box .info {
+.card .equip-list .score {
   display: flex;
-  padding-left: 2.2em;
-  margin-top: -2.5em;
-  gap: 0.5em;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 76px;
+  padding: 11px 14px;
+  background: linear-gradient(110deg, rgba(var(--score-rgb), 0.13), rgba(var(--score-rgb), 0.025) 75%);
+  border-bottom: 1px solid rgba(var(--score-rgb), 0.23);
 }
-.card .equip-list .box .info .level {
-  flex-grow: 1;
-  flex-shrink: 1;
-  text-align: center;
-  font-size: 0.76em;
-  background-color: #000;
-  padding: 0.1em 0.5em;
-  border-radius: 1em;
-  margin-bottom: 0.3em;
-}
-.card .equip-list .box .info .rarity-icon {
-  width: 2.2em;
-}
-.card .equip-list .box .name {
-  padding: 0 0.5em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-}
-.card .equip-list .box .score {
+.card .equip-list .score .score-grade {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 0.2em;
-  font-size: 0.9em;
-  align-items: flex-end;
+  gap: 2px;
+  width: 56px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid rgba(var(--score-rgb), 0.5);
+  border-radius: 7px;
+  background: rgba(var(--score-rgb), 0.08);
 }
-.card .equip-list .box .score .value {
-  font-size: 0.9em;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.1), rgb(255, 255, 255));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.card .equip-list .score .comment {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  color: rgb(var(--score-rgb));
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-size: 20px;
+  line-height: 1.1;
 }
-.card .equip-list .box .property-list {
-  padding: 0 0.5em;
-  overflow: hidden;
+.card .equip-list .score .score-number {
+  text-align: right;
 }
-.card .equip-list .box .property-list .properties {
+.card .equip-list .score .score-label {
+  color: #b9b1a5;
+  font-size: 10px;
+  line-height: 1.1;
+}
+.card .equip-list .score .value {
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  color: #f7f4ed;
+  font-size: 30px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.card .equip-list .score .unit {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+  font-size: 12px;
+  color: #b2aaa0;
+  margin-left: 4px;
+}
+.card .equip-list .score.unrated {
+  justify-content: space-between;
+  background: #202020;
+  border-color: #343434;
+}
+.card .equip-list .score .unrated-text {
+  color: #aaa;
+  font-size: 17px;
+}
+.card .equip-list .property-list {
+  padding: 0 14px 14px;
+}
+.card .equip-list .properties {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  color: #ddd;
+}
+.card .equip-list .properties .prop-icon {
+  width: 17px;
+  filter: none;
+  opacity: 0.9;
+}
+.card .equip-list .properties .stat-label {
   display: flex;
   align-items: center;
-  background-color: rgb(0, 0, 0);
-  gap: 0.2em;
-  padding: 0 0.5em;
-  border-radius: 1em;
-  margin: 0.2em 0;
+  gap: 5px;
+  min-width: 0;
 }
-.card .equip-list .box .property-list .properties .prop-icon {
-  width: 1em;
-  flex-grow: 0;
-  flex-shrink: 0;
-}
-.card .equip-list .box .property-list .properties .count {
-  display: flex;
-  align-items: center;
-  gap: 0.1em;
-  flex-grow: 0;
-  flex-shrink: 0;
-}
-.card .equip-list .box .property-list .properties .count span {
-  width: 0.3em;
-  aspect-ratio: 1;
-  border-right: 0.1em solid rgb(255, 255, 255);
-  border-top: 0.1em solid rgb(255, 255, 255);
-  transform: rotate(45deg);
-  margin-left: -0.15em;
-}
-.card .equip-list .box .property-list .properties .label {
-  flex-grow: 1;
-  flex-shrink: 1;
-  font-size: 0.7em;
-  color: rgb(222, 222, 222);
+.card .equip-list .properties .label {
+  font-size: 15px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.card .equip-list .properties .count {
+  flex-shrink: 0;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  font-size: 11px;
+  line-height: 17px;
+}
+.card .equip-list .properties .value {
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  font-size: 17px;
+  text-align: right;
+  white-space: nowrap;
+}
+.card .equip-list .properties.great {
+  color: #ecc061;
+}
+.card .equip-list .properties.great .count {
+  background: #e4b75a;
+  color: #30271a;
+}
+.card .equip-list .properties.good {
+  color: #d9c39d;
+}
+.card .equip-list .properties.good .count {
+  background: rgba(228, 183, 90, 0.18);
+}
+.card .equip-list .properties.useful {
+  color: #d6d1c7;
+}
+.card .equip-list .properties.useless {
+  color: #929292;
+}
+.card .equip-list .properties.useless .prop-icon {
+  opacity: 0.55;
+}
+.card .equip-list .properties.neutral {
+  color: #c3c3c3;
+}
+.card .equip-list .properties.main {
+  min-height: 53px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #333;
+  color: #f2f2f2;
+}
+.card .equip-list .properties.main .prop-icon {
+  width: 18px;
   opacity: 1;
 }
-.card .equip-list .box .property-list .properties .label.hit0 {
-  opacity: 0.6;
+.card .equip-list .properties.main .label {
+  font-size: 16px;
 }
-.card .equip-list .box .property-list .properties .label.hit25 {
-  opacity: 0.8;
+.card .equip-list .properties.main .value {
+  font-size: 24px;
 }
-.card .equip-list .box .property-list .properties .label.hit50 {
-  opacity: 1;
+.card .equip-list .sub-properties {
+  min-height: 136px;
 }
-.card .equip-list .box .property-list .properties .label.hit75 {
-  opacity: 1;
-  color: rgb(238, 207, 139);
+.card .equip-list .no-properties {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 136px;
+  color: #777;
+  font-size: 14px;
 }
-.card .equip-list .box .property-list .properties .label.hit100 {
-  opacity: 1;
-  color: rgb(249, 189, 64);
+.card .equip-list .box.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 361px;
+  background: rgba(25, 25, 25, 0.8);
+  color: #777;
 }
-.card .equip-list .box .property-list .properties .value {
-  color: rgb(249, 189, 64);
-  font-size: 0.7em;
-  margin-left: auto;
+.card .equip-list .box.empty .empty-slot {
+  font-family: "ZZZ-Display-Metrics", sans-serif;
+  font-size: 20px;
+  margin-bottom: 15px;
 }
-.card .equip-list .box .property-list .properties.main {
-  background-color: rgb(65, 147, 237);
+.card .equip-list .box.empty .empty-disc {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #414141;
+  border-radius: 50%;
+  position: relative;
 }
-.card .equip-list .box .property-list .properties.main .prop-icon {
-  width: 1.2em;
-  margin-bottom: 0.2em;
-  filter: drop-shadow(0 0 0.4em rgba(0, 0, 0, 0.3));
+.card .equip-list .box.empty .empty-disc::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #414141;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
-.card .equip-list .box .property-list .properties.main .label {
-  color: rgb(255, 255, 255);
-  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.3);
-  font-size: 0.8em;
-  opacity: 1;
-}
-.card .equip-list .box .property-list .properties.main .value {
-  color: rgb(255, 255, 255);
-  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.3);
-  font-size: 1em;
+.card .equip-list .box.empty .empty-label {
+  margin-top: 16px;
+  font-size: 15px;
 }
 .card .damage-title {
   padding-top: 1.2em;
@@ -922,6 +989,73 @@
   margin-top: -3.3em;
   position: relative;
   z-index: 5;
+}
+
+.card .basic .info .char_info .base .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.card .basic .info .weapon_info .info .base .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .basic .info .property_info .properties .label {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .basic .info .property_info .properties .value-detail {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.1;
+}
+
+.card .property_info .special-title .content {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .other > .title .special-title .content {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.card .damagelist .dmg-tr:first-child .dmg-td {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .damagelist .dmg-tr:not(:first-child) .dmg-td {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .damagelist .info-tr {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
 }
 
 /*# sourceMappingURL=card.css.map */

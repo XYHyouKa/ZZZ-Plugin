@@ -594,4 +594,48 @@
   z-index: 5;
 }
 
+.damage .char_info .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.damage .weapon_info .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.damage .data-list .tr:first-child .td {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.damage .data-list .tr:not(:first-child) .td {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.damage .damage-list .dmg-tr.current .dmg-td:nth-child(2) {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.damage .data-list .info-tr {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
 /*# sourceMappingURL=damage.css.map */

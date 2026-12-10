@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .card {
   margin: 0 1em;
   .user-info {
@@ -135,4 +137,12 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.special-title .content {
+  @include fonts.display();
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(600);
 }

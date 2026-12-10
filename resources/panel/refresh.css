@@ -167,4 +167,25 @@
   flex-shrink: 1;
 }
 
+.panel > .list .item .name span {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.panel > .info .count {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+body .user-info .info-bar .info .nickname {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
 /*# sourceMappingURL=refresh.css.map */

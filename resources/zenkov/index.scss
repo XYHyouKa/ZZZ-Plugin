@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .container {
   width: 590px;
 }
@@ -67,7 +69,7 @@
 
       .season-level-num {
         font-size: 2.6em;
-        font-weight: bold;
+        font-weight: 800;
         color: #ffd700;
         text-shadow: 2px 2px #222;
         line-height: 1;
@@ -345,7 +347,7 @@
             transform: translate(-50%, -50%);
             color: #111;
             font-size: 0.85em;
-            font-weight: 900;
+            font-weight: 800;
             z-index: 2;
             letter-spacing: -0.02em;
           }
@@ -423,7 +425,7 @@
           transform: translate(-50%, -50%);
           color: #111;
           font-size: 0.85em;
-          font-weight: 900;
+          font-weight: 800;
           z-index: 2;
           letter-spacing: -0.02em;
         }
@@ -554,4 +556,27 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.hollow-zero-title {
+  @include fonts.display();
+}
+.section-title {
+  @include fonts.display();
+}
+.season-level-num {
+  @include fonts.wenhei(800);
+}
+.rank-text {
+  @include fonts.wenhei(800);
+}
+.map-name {
+  @include fonts.wenhei(600);
+}
+.map-table-header {
+  @include fonts.wenhei(600);
+}
+body .user-info .info-bar .info .nickname {
+  @include fonts.wenhei(600);
 }

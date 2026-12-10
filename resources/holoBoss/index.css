@@ -277,4 +277,43 @@
   padding: 0 0.3em;
 }
 
+.card .overview .header-top .title {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.overview .col .value {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.card .item-card .content .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.rank-text {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.tips {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
 /*# sourceMappingURL=index.css.map */

@@ -60,7 +60,7 @@
 }
 .card .season-card .info__left .season-level-num {
   font-size: 2.6em;
-  font-weight: bold;
+  font-weight: 800;
   color: #ffd700;
   text-shadow: 2px 2px #222;
   line-height: 1;
@@ -297,7 +297,7 @@
   transform: translate(-50%, -50%);
   color: #111;
   font-size: 0.85em;
-  font-weight: 900;
+  font-weight: 800;
   z-index: 2;
   letter-spacing: -0.02em;
 }
@@ -362,7 +362,7 @@
   transform: translate(-50%, -50%);
   color: #111;
   font-size: 0.85em;
-  font-weight: 900;
+  font-weight: 800;
   z-index: 2;
   letter-spacing: -0.02em;
 }
@@ -471,6 +471,59 @@
 .card .collection-sub-section .goods-grid .goods-item.locked {
   opacity: 0.35;
   filter: grayscale(90%);
+}
+
+.hollow-zero-title {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.section-title {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.season-level-num {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.rank-text {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.map-name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.map-table-header {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+body .user-info .info-bar .info .nickname {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
 }
 
 .records-list {
@@ -681,6 +734,41 @@
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.records-list .map-name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.records-list .result-text {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.record-time {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.rank-badge {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.gains-list__desc {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
 }
 
 /*# sourceMappingURL=detail.css.map */

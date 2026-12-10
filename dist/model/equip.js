@@ -87,6 +87,20 @@ export class Equip {
         const result = await getSuitImage(this.id);
         this.suit_icon = result;
     }
+    get suit_name() {
+        return this.equip_suit?.name || this.name.replace(/\s*\[\d+\]\s*$/, '');
+    }
+    get has_score() {
+        return typeof this.score === 'number' && Number.isFinite(this.score);
+    }
+    get effective_count() {
+        if (!this.has_score)
+            return false;
+        if (this.properties.some(prop => !Number.isInteger(prop.count) || prop.count < 0 || !Number.isFinite(prop.base_score)))
+            return false;
+        const count = this.properties.reduce((total, prop) => total + (prop.count + 1) * prop.base_score, 0);
+        return Number.isFinite(count) ? Number(count.toFixed(2)) : false;
+    }
     get_score(weight) {
         if (!weight) {
             this.score = false;

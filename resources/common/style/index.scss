@@ -7,18 +7,78 @@
 
 @font-face {
   font-family: 'tttgbnumber';
-  src: url('../../../../../genshin/resources/font/tttgbnumber.ttf');
+  src: url('../../../../genshin/resources/font/tttgbnumber.ttf');
 }
 
 @font-face {
   font-family: 'HYWenHei-55W';
-  src: url('../../../../../genshin/resources/font/HYWenHei-55W.ttf');
+  src: url('../../../../genshin/resources/font/HYWenHei-55W.ttf');
+}
+
+// Official 9.00.00; files are verified and cached by scripts/fonts.mjs.
+@font-face {
+  font-family: 'ZZZ-WenHei';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../fonts/HYWenHei-55W.ttf') format('truetype');
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'ZZZ-WenHei';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../fonts/HYWenHei-65W.ttf') format('truetype');
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'ZZZ-WenHei';
+  font-style: normal;
+  font-weight: 700;
+  src: url('../fonts/HYWenHei-75W.ttf') format('truetype');
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'ZZZ-WenHei';
+  font-style: normal;
+  font-weight: 800;
+  src: url('../fonts/HYWenHei-85W.ttf') format('truetype');
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+
+// Same original glyph files, with a normalized em box only when used alongside WenHei.
+@font-face {
+  font-family: 'ZZZ-Display-Metrics';
+  src: url('../fonts/inpinhongmengti.ttf');
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'ZZZ-Number-Metrics';
+  src: url('../../../../genshin/resources/font/tttgbnumber.ttf');
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
 }
 
 .zzz-font {
+  --zzz-cjk-stack: 'ZZZ-Display-Metrics', 'ZZZ-Number-Metrics', 'HYWenHei-55W', sans-serif;
   font-family:
     'zzz',
     'tttgbnumber',
+    'ZZZ-WenHei',
     'HYWenHei-55W',
     system-ui,
     -apple-system,
@@ -34,8 +94,10 @@
 }
 
 .no-zzz-font {
+  --zzz-cjk-stack: 'ZZZ-Number-Metrics', 'HYWenHei-55W', sans-serif;
   font-family:
     'tttgbnumber',
+    'ZZZ-WenHei',
     'HYWenHei-55W',
     system-ui,
     -apple-system,
@@ -54,6 +116,7 @@
     font-family:
       'zzz',
       'tttgbnumber',
+      'ZZZ-WenHei',
       'HYWenHei-55W',
       system-ui,
       -apple-system,
@@ -440,7 +503,7 @@
   background-repeat: no-repeat;
   background-position: center;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   padding: 0 2.4em;
   position: relative;
   margin: 0.5em 0;
@@ -449,14 +512,14 @@
     $pwidth: 0.7em;
     display: flex;
     flex-wrap: nowrap;
-    align-items: flex-end;
+    align-items: center;
     position: inherit;
-    padding-bottom: 0.4em;
+    height: 1.3em;
     z-index: 1;
 
     span {
       width: 1.3em;
-      height: 80%;
+      height: 100%;
       background-color: rgb(246, 202, 69);
       margin-right: -0.2em;
       -webkit-clip-path: polygon($pwidth 0%, 100% 0%, calc(100% - $pwidth) 100%, 0% 100%);

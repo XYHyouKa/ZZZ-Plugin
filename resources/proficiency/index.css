@@ -293,4 +293,18 @@
   border-color: rgb(164, 41, 210);
 }
 
+.list .item .content .weapon_info .base .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+body .user-info .info-bar .info .nickname {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
 /*# sourceMappingURL=index.css.map */

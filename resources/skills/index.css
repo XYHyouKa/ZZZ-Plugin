@@ -25,7 +25,7 @@
 }
 .char-info .info .name {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   gap: 0.5em;
 }
 .char-info .info .name .simple {
@@ -158,6 +158,67 @@
 }
 .skills .skill .detail .item .detail .tb-td:last-child {
   border-right: none;
+}
+
+.char-info .name .simple {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.char-info .description {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.skills .skill .description .info .name {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.skills .skill .description .info .item .title {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.skills .content.no-zzz-font {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.skills .skill .description .info .item .content.no-zzz-font strong,
+.skills .skill .description .info .item .content.no-zzz-font b {
+  font-family: "ZZZ-WenHei", "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.skills .tb-td {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.char-info .name .full {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.35;
 }
 
 /*# sourceMappingURL=index.css.map */

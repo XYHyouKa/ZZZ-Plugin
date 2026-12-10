@@ -1,3 +1,5 @@
+@use '../common/style/fonts' as fonts;
+
 .special-title {
   padding: 0;
   font-size: 1.2em;
@@ -17,7 +19,7 @@
       border-bottom: 1px solid rgba(126, 126, 126, 0.5);
       display: flex;
       gap: 0.2em;
-      align-items: flex-end;
+      align-items: center;
       color: rgb(234, 225, 213);
       box-shadow: 0 0 0.5em rgba(0, 0, 0, 0.5);
       background-color: rgba(152, 152, 152, 0.3);
@@ -28,10 +30,12 @@
         position: absolute;
         filter: drop-shadow(0.06em 0.06em 0 rgba(255, 255, 255, 0.5));
         left: 0.3em;
+        top: 50%;
+        transform: translateY(-50%);
       }
       .content {
         flex: 1;
-        margin-bottom: -0.13em;
+        margin-bottom: 0;
         // -webkit-text-stroke: 0.05em rgb(13, 63, 90);
         filter: drop-shadow(0.06em 0.06em 0 rgba(0, 0, 0, 0.5));
         margin-left: 1.6em;
@@ -148,4 +152,21 @@
       }
     }
   }
+}
+
+// Semantic typography; keep sizes and numeric glyph sources unchanged.
+.special-title .content {
+  @include fonts.display();
+}
+.part > .title {
+  @include fonts.wenhei(700);
+}
+.part .item .name {
+  @include fonts.wenhei(600);
+}
+.commands .command {
+  @include fonts.wenhei(600, 'tttgbnumber');
+}
+.card .part .list .item .desc {
+  @include fonts.wenhei(500, 'tttgbnumber');
 }

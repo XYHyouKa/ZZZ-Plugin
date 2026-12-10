@@ -119,4 +119,20 @@
   border-radius: 0.5em;
 }
 
+.special-title .content {
+  font-family: "ZZZ-WenHei", var(--zzz-cjk-stack, "ZZZ-Display-Metrics", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif);
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
+}
+
+.content.no-zzz-font {
+  font-family: "ZZZ-WenHei", "ZZZ-Number-Metrics", "HYWenHei-55W", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
 /*# sourceMappingURL=version.css.map */
