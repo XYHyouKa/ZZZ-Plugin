@@ -24,7 +24,8 @@ jobs:
           exit 1
 
   validate:
-    runs-on: ubuntu-latest
+    # Match the OS supported by the pinned browser tooling instead of following runner upgrades.
+    runs-on: ubuntu-24.04
     if: ${{ github.event.pull_request.base.ref != 'main' }}
     steps:
       - name: Checkout
