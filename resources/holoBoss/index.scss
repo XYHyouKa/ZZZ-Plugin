@@ -316,14 +316,14 @@
 }
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
-.overview .header-top .title {
-  @include fonts.wenhei(700);
+.card .overview .header-top .title {
+  @include fonts.display();
 }
 .overview .col .value {
   @include fonts.wenhei(700);
 }
-.item-card .content .name {
-  @include fonts.wenhei(700);
+.card .item-card .content .name {
+  @include fonts.display();
 }
 .rank-text {
   @include fonts.wenhei(700);

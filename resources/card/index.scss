@@ -141,7 +141,7 @@
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
 .special-title .content {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 body .user-info .info-bar .info .nickname {
   @include fonts.wenhei(600);

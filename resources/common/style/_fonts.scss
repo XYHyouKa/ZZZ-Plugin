@@ -1,10 +1,23 @@
 // Chinese glyphs only: Latin letters, ASCII digits and symbols retain their original font.
-@mixin wenhei($weight, $stack: null) {
+@mixin wenhei($weight, $stack: null, $line-height: 1.35) {
   @if $stack {
-    font-family: 'ZZZ-WenHei', $stack, 'HYWenHei-55W', sans-serif;
+    @if $stack == 'tttgbnumber' {
+      font-family: 'ZZZ-WenHei', 'ZZZ-Number-Metrics', 'HYWenHei-55W', sans-serif;
+    } @else {
+      font-family: 'ZZZ-WenHei', 'ZZZ-Display-Metrics', 'ZZZ-Number-Metrics', 'HYWenHei-55W', sans-serif;
+    }
   } @else {
-    font-family: 'ZZZ-WenHei', var(--zzz-font-stack, 'zzz', 'tttgbnumber', 'HYWenHei-55W', sans-serif);
+    font-family: 'ZZZ-WenHei', var(--zzz-cjk-stack, 'ZZZ-Display-Metrics', 'ZZZ-Number-Metrics', 'HYWenHei-55W', sans-serif);
   }
   font-weight: $weight;
   font-synthesis: none;
+  // Shared em box for Chinese and original Latin/digit glyphs; keep breathing room between lines.
+  line-height: $line-height;
+}
+
+@mixin display($weight: 800) {
+  @include wenhei($weight);
+  // A controlled emboldening effect, without pretending another weight exists in the font file.
+  -webkit-text-stroke: 0.012em currentColor;
+  paint-order: stroke fill;
 }

@@ -946,7 +946,7 @@
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
 .card .basic .info .char_info .base .name {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .card .basic .info .weapon_info .info .base .name {
   @include fonts.wenhei(600);
@@ -955,13 +955,13 @@
   @include fonts.wenhei(500);
 }
 .card .basic .info .property_info .properties .value-detail {
-  @include fonts.wenhei(500, 'tttgbnumber');
+  @include fonts.wenhei(500, 'tttgbnumber', 1.1);
 }
 .card .property_info .special-title .content {
-  @include fonts.wenhei(600);
+  @include fonts.wenhei(700);
 }
 .card .other > .title .special-title .content {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .card .equip-list .box .name {
   @include fonts.wenhei(600);

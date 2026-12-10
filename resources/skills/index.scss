@@ -29,7 +29,7 @@
 
     .name {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       gap: 0.5em;
 
       .simple {
@@ -204,13 +204,13 @@
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
 .char-info .name .simple {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .char-info .description {
   @include fonts.wenhei(500, 'tttgbnumber');
 }
 .skills .skill .description .info .name {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .skills .skill .description .info .item .title {
   @include fonts.wenhei(600);
@@ -224,4 +224,8 @@
 }
 .skills .tb-td {
   @include fonts.wenhei(500, 'tttgbnumber');
+}
+
+.char-info .name .full {
+  @include fonts.wenhei(700);
 }

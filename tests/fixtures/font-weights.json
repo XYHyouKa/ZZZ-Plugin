@@ -2,7 +2,8 @@
   "basis": {
     "dev": "d2be2b119f4a2254e51c25431286c37d566f6425",
     "main": "811edf1ecd6dfca1f099a93c754ccf85ff00a522",
-    "font_version": "9.00.00"
+    "font_version": "9.00.00",
+    "alignment_review": "0760c1d9d6f55d63e112ab2aed6f0fc15873653d"
   },
   "status": "implemented",
   "scope": "semantic component assignments when applying WenHei; not a blind replacement of every node or numeric font",
@@ -18,7 +19,9 @@
     "Explicitly handle strong/b because current skills and cinema set normal weight and rely on switching to zzz for emphasis",
     "Do not alter bitmap rank-icon assets via font changes; only actual rank-text is font content",
     "Unlisted decorative text and ordinary numeric typography are not automatically replaced",
-    "Use official v9 OS/2 weight classes 500/600/700/800 for font-face registration; existing CSS weight values must be adjusted to the selected actual font rather than assumed unchanged."
+    "Use official v9 OS/2 weight classes 500/600/700/800 for font-face registration; existing CSS weight values must be adjusted to the selected actual font rather than assumed unchanged.",
+    "WenHei and original Latin/digit metric aliases share 85% ascent and 15% descent; explicit paragraph line heights are retained.",
+    "Role names and major headings use real 85W plus 0.012em stroke; body text retains its hierarchy."
   ],
   "assignments": [
     {
@@ -27,8 +30,9 @@
       "selector": ".card .basic .info .char_info .base .name",
       "css_size": "28.8px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "panel/card",
@@ -63,8 +67,8 @@
       "selector": ".card .property_info .special-title .content",
       "css_size": "25.92px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "65W",
-      "recommended_css_weight": 600
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
     },
     {
       "page": "panel/card",
@@ -72,8 +76,9 @@
       "selector": ".card .other > .title .special-title .content",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "panel/card",
@@ -135,8 +140,9 @@
       "selector": ".damage .char_info .name",
       "css_size": "28.8px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "panel/damage",
@@ -189,8 +195,8 @@
       "selector": ".panel > .list .item .name span",
       "css_size": "16.8px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "65W",
-      "recommended_css_weight": 600
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
     },
     {
       "page": "panel/list",
@@ -216,8 +222,8 @@
       "selector": ".panel > .list .item .name span",
       "css_size": "16.8px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "65W",
-      "recommended_css_weight": 600
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
     },
     {
       "page": "panel/refresh",
@@ -252,8 +258,9 @@
       "selector": ".char-info .name .simple",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "skills/index",
@@ -270,8 +277,9 @@
       "selector": ".skills .skill .description .info .name",
       "css_size": "33.6px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "skills/index",
@@ -315,8 +323,9 @@
       "selector": ".char-info .name .simple",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "cinema/index",
@@ -324,8 +333,9 @@
       "selector": ".cinema .title",
       "css_size": "32px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "cinema/index",
@@ -342,8 +352,8 @@
       "selector": ".cinema .section-title",
       "css_size": "24px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "65W",
-      "recommended_css_weight": 600
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
     },
     {
       "page": "cinema/index",
@@ -370,7 +380,8 @@
       "css_size": "43.2px",
       "current_css_weight": "400",
       "recommended_wenhei_weight": "85W",
-      "recommended_css_weight": 800
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "help/index",
@@ -415,7 +426,8 @@
       "css_size": "43.2px",
       "current_css_weight": "400",
       "recommended_wenhei_weight": "85W",
-      "recommended_css_weight": 800
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "help/version",
@@ -433,7 +445,8 @@
       "css_size": "48px",
       "current_css_weight": "400",
       "recommended_wenhei_weight": "85W",
-      "recommended_css_weight": 800
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "zenkov/index",
@@ -441,8 +454,9 @@
       "selector": ".section-title",
       "css_size": "31.2px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "zenkov/index",
@@ -540,8 +554,9 @@
       "selector": ".overview .header-top .title",
       "css_size": "33.6px",
       "current_css_weight": "700",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "holoBoss/index",
@@ -558,8 +573,9 @@
       "selector": ".item-card .content .name",
       "css_size": "28.8px",
       "current_css_weight": "700",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "holoBoss/index",
@@ -585,8 +601,9 @@
       "selector": ".special-title .content",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "rank/holoBoss/index",
@@ -594,8 +611,9 @@
       "selector": ".nickname",
       "css_size": "28.8px",
       "current_css_weight": "700",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "rank/holoBoss/index",
@@ -603,8 +621,9 @@
       "selector": ".name",
       "css_size": "28.8px",
       "current_css_weight": "700",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "card/index",
@@ -612,8 +631,9 @@
       "selector": ".special-title .content",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "card/index",
@@ -630,8 +650,9 @@
       "selector": ".special-title .content",
       "css_size": "36px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "75W",
-      "recommended_css_weight": 700
+      "recommended_wenhei_weight": "85W",
+      "recommended_css_weight": 800,
+      "display_emphasis": true
     },
     {
       "page": "note/index",
@@ -641,6 +662,20 @@
       "current_css_weight": "700",
       "recommended_wenhei_weight": "65W",
       "recommended_css_weight": 600
+    },
+    {
+      "page": "skills/index",
+      "element": "full_name",
+      "selector": ".char-info .name .full",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
+    },
+    {
+      "page": "cinema/index",
+      "element": "full_name",
+      "selector": ".char-info .name .full",
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700
     }
   ]
 }

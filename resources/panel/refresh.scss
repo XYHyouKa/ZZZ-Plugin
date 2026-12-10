@@ -174,7 +174,7 @@
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
 .panel > .list .item .name span {
-  @include fonts.wenhei(600);
+  @include fonts.wenhei(700);
 }
 .panel > .info .count {
   @include fonts.wenhei(600);

@@ -88,7 +88,19 @@ jobs:
           pnpm exec sass output/fonts/before-source/resources:output/fonts/before-source/resources --no-error-css
           pnpm test:fonts
 
-      - name: Verify real template fonts after change
+      - name: Render first font revision for comparison
+        env:
+          FONT_BASELINE: '1'
+          FONT_RESOURCES: output/fonts/review-before-source/resources
+          FONT_OUTPUT: output/fonts/review-before
+        run: |
+          mkdir -p output/fonts/review-before-source
+          git archive 0760c1d9d6f55d63e112ab2aed6f0fc15873653d resources | tar -x -C output/fonts/review-before-source
+          cp resources/common/fonts/HYWenHei-*W.ttf output/fonts/review-before-source/resources/common/fonts/
+          pnpm exec sass output/fonts/review-before-source/resources:output/fonts/review-before-source/resources --no-error-css
+          pnpm test:fonts
+
+      - name: Verify real template fonts and generate comparisons
         run: pnpm test:fonts
 
       - name: Upload template comparisons
@@ -101,6 +113,9 @@ jobs:
             output/fonts/before/verification.json
             output/fonts/after/*.png
             output/fonts/after/verification.json
+            output/fonts/review-before/*.png
+            output/fonts/review-before/verification.json
             output/fonts/index.html
+            output/fonts/review.html
             output/fonts/comparison-preview.png
           retention-days: 14

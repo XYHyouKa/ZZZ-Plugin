@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import template from 'art-template'
 import { chromium } from 'playwright'
 import { renderData } from '../tests/fixtures/render-data.mjs'
+import { verifyAlignment, verifyHeadingStrength } from '../tests/helpers/font-visual.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const resources = path.resolve(process.env.FONT_RESOURCES || path.join(root, 'resources'))
@@ -67,7 +68,7 @@ try {
   const tab = await browser.newPage({ viewport: { width: 2400, height: 1600 }, deviceScaleFactor: 1 })
   const cdp = await tab.context().newCDPSession(tab)
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable')
-  const results = []
+  const results = [], visuals = []
   for (const page of pages) {
     await tab.goto(`${base}/${page}.html`)
     await tab.evaluate(() => globalThis.document.fonts.ready)
@@ -77,8 +78,13 @@ try {
       assert.ok(await element.count(), `Missing template element: ${page} ${item.element}`)
       const computed = await element.evaluate(node => {
         const css = globalThis.getComputedStyle(node)
+        const context = globalThis.document.createElement('canvas').getContext('2d')
+        context.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`
+        const metrics = context.measureText('菈槃 012345')
         return { text: node.textContent.trim().slice(0, 100), size: css.fontSize, weight: css.fontWeight,
-          family: css.fontFamily, width: node.clientWidth, scrollWidth: node.scrollWidth }
+          family: css.fontFamily, lineHeight: css.lineHeight, stroke: css.webkitTextStrokeWidth,
+          fontAscent: metrics.fontBoundingBoxAscent, fontDescent: metrics.fontBoundingBoxDescent,
+          width: node.clientWidth, scrollWidth: node.scrollWidth }
       })
       const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: dom.nodeId, selector: `${item.selector}, ${item.selector} *` })
       const fonts = []
@@ -89,6 +95,9 @@ try {
       results.push({ page, element: item.element, ...computed, fonts })
       if (!baseline) {
         if (computed.weight !== String(item.recommended_css_weight)) failures.push(`${page} ${item.element}: weight ${computed.weight}, expected ${item.recommended_css_weight}`)
+        if (item.display_emphasis && parseFloat(computed.stroke) <= 0) failures.push(`${page} ${item.element}: heading emphasis missing`)
+        const size = parseFloat(computed.size)
+        if (Math.abs(computed.fontAscent - size * 0.85) > 1 || Math.abs(computed.fontDescent - size * 0.15) > 1) failures.push(`${page} ${item.element}: mixed font metrics are not normalized`)
         // A numeric-only cell must retain its old numeric face; Chinese text must use the selected official weight.
         if (/[\u2e80-\u9fff]/.test(computed.text)) {
           if (!fonts.some(font => font.postScriptName === `HYWenHei-${item.recommended_wenhei_weight}`)) failures.push(`${page} ${item.element}: ${JSON.stringify(fonts)}`)
@@ -106,9 +115,14 @@ try {
         results.push({ page, numeric: selector, fonts })
       }
     }
+    if (!baseline) {
+      const alignment = await verifyAlignment(tab, page)
+      const strength = page === 'panel/card' ? await verifyHeadingStrength(tab) : undefined
+      if (alignment.length || strength) visuals.push({ page, alignment, strength })
+    }
     await tab.locator('#container').screenshot({ path: path.join(output, `${page.replaceAll('/', '-')}.png`) })
   }
-  await writeFile(path.join(output, 'verification.json'), JSON.stringify({ baseline, browser: browser.version(), results, missing: [...missing] }, null, 2))
+  await writeFile(path.join(output, 'verification.json'), JSON.stringify({ baseline, browser: browser.version(), results, visuals, missing: [...missing] }, null, 2))
   if (!baseline) assert.equal([...missing].filter(url => /\.ttf$/.test(url)).length, 0, 'Font resource 404')
   if (!baseline) {
     const beforeFile = path.join(root, 'output/fonts/before/verification.json')
@@ -125,20 +139,28 @@ try {
   }
   assert.deepEqual(failures, [], 'Actual template font regressions')
   if (!baseline) {
-    const beforeDirectory = path.join(root, 'output/fonts/before')
-    try {
-      const image = async (directory, page) => `data:image/png;base64,${(await readFile(path.join(directory, `${page.replaceAll('/', '-')}.png`))).toString('base64')}`
-      const before = await image(beforeDirectory, 'panel/card')
-      const after = await image(output, 'panel/card')
-      let comparison = '<!doctype html><html lang="zh"><meta charset="utf-8"><title>ZZZ 模板字体前后对比</title><style>body{margin:24px;background:#151a24;color:#eef2fa;font:18px system-ui}section{margin:32px 0}.pair,header{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}img{width:100%;display:block}h3{margin:8px 0}#preview{width:1692px;padding:12px;background:#151a24}#preview .pair{grid-template-columns:840px 840px}#preview .crop{height:805px;overflow:hidden}</style><h1>实际模板 · 修改前 / 官方 9.00</h1><p>相同字号、合成数据、占位头像；保留原数字字体，修正后备路径。15 个模板、69 项字重和实际字体检查。</p>'
-      comparison += `<section id="preview"><header><h3>修改前</h3><h3>修改后 · 官方 9.00</h3></header><div class="pair"><div class="crop"><img src="${before}"></div><div class="crop"><img src="${after}"></div></div></section>`
-      for (const page of pages) comparison += `<section><h2>${page}</h2><header><h3>修改前</h3><h3>修改后 · 官方 9.00</h3></header><div class="pair"><img src="${await image(beforeDirectory, page)}"><img src="${await image(output, page)}"></div></section>`
-      comparison += '</html>'
-      await writeFile(path.join(root, 'output/fonts/index.html'), comparison)
-      await tab.setContent(comparison)
-      await tab.locator('#preview').screenshot({ path: path.join(root, 'output/fonts/comparison-preview.png') })
-    } catch (error) { if (error.code !== 'ENOENT') throw error }
+    for (const [directory, filename, beforeLabel] of [
+      ['before', 'index.html', '原始印品鸿蒙体'],
+      ['review-before', 'review.html', '文黑初版：优化前']
+    ]) {
+      const beforeDirectory = path.join(root, 'output/fonts', directory)
+      try {
+        const image = async (directory, page) => `data:image/png;base64,${(await readFile(path.join(directory, `${page.replaceAll('/', '-')}.png`))).toString('base64')}`
+        const before = await image(beforeDirectory, 'panel/card')
+        const after = await image(output, 'panel/card')
+        let comparison = '<!doctype html><html lang="zh"><meta charset="utf-8"><title>ZZZ 模板字体前后对比</title><style>body{margin:24px;background:#151a24;color:#eef2fa;font:18px system-ui}section{margin:32px 0}.pair,header{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}img{width:100%;display:block}h3{margin:8px 0}#preview{width:1692px;padding:12px;background:#151a24}#preview .pair{grid-template-columns:840px 840px}#preview .crop{height:805px;overflow:hidden}</style><h1>实际模板 · 字体与垂直对齐优化</h1><p>相同字号、合成数据、占位头像；保留原数字字体，统一混排度量，主标题使用 85W 与轻描边。</p><p><a style="color:#a9ccff" href="index.html">与原始印品比较</a> · <a style="color:#a9ccff" href="review.html">与文黑初版比较</a></p>'
+        const header = `<header><h3>${beforeLabel}</h3><h3>优化后 · 官方 9.00</h3></header>`
+        comparison += `<section id="preview">${header}<div class="pair"><div class="crop"><img src="${before}"></div><div class="crop"><img src="${after}"></div></div></section>`
+        for (const page of pages) comparison += `<section><h2>${page}</h2>${header}<div class="pair"><img src="${await image(beforeDirectory, page)}"><img src="${await image(output, page)}"></div></section>`
+        comparison += '</html>'
+        await writeFile(path.join(root, 'output/fonts', filename), comparison)
+        await tab.setContent(comparison)
+        // Prefer the immediate pre-optimization version for the compact review preview.
+        await tab.locator('#preview').screenshot({ path: path.join(root, 'output/fonts/comparison-preview.png') })
+      } catch (error) { if (error.code !== 'ENOENT') throw error }
+    }
   }
+
   console.log(`${baseline ? 'Before' : 'After'}: rendered ${pages.length} real templates, checked ${plan.assignments.length} assignments`)
 } finally {
   await browser?.close()

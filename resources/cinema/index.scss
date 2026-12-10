@@ -29,7 +29,7 @@
 
     .name {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       gap: 0.5em;
 
       .simple {
@@ -75,7 +75,7 @@
 
   .section-title {
     font-size: 1.5rem;
-    font-weight: normal;
+    font-weight: 700;
     margin-bottom: 0.5rem;
   }
 
@@ -110,21 +110,25 @@
 
 // Semantic typography; keep sizes and numeric glyph sources unchanged.
 .char-info .name .simple {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .cinema .title {
-  @include fonts.wenhei(700);
+  @include fonts.display();
 }
 .cinema .subtitle {
   @include fonts.wenhei(600);
 }
 .cinema .section-title {
-  @include fonts.wenhei(600);
+  @include fonts.wenhei(700);
 }
 .cinema .section-content {
-  @include fonts.wenhei(500, 'tttgbnumber');
+  @include fonts.wenhei(500, 'tttgbnumber', 1.5);
 }
 .cinema .section-content strong,
 .cinema .section-content b {
   @include fonts.wenhei(700, 'zzz');
+}
+
+.char-info .name .full {
+  @include fonts.wenhei(700);
 }
