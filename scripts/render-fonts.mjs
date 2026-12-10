@@ -132,7 +132,8 @@ try {
       for (const result of results.filter(item => item.element)) {
         const old = before.results.find(item => item.page === result.page && item.element === result.element)
         assert.ok(old, `Missing baseline: ${result.page} ${result.element}`)
-        assert.equal(result.size, old.size, `Font size changed: ${result.page} ${result.element}`)
+        const assignment = plan.assignments.find(item => item.page === result.page && item.element === result.element)
+        assert.equal(result.size, assignment.layout_size_change ? assignment.css_size : old.size, `Font size changed: ${result.page} ${result.element}`)
         assert.ok(result.scrollWidth - result.width <= Math.max(1, old.scrollWidth - old.width) + 1, `New overflow: ${result.page} ${result.element}`)
       }
     }

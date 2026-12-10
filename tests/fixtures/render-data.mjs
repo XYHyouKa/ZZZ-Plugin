@@ -1,18 +1,17 @@
+import { makeDriveSet, driveView } from './drive-data.mjs'
+
 // Synthetic account and combat data; no live UID, Cookie, API or game-account request.
 const image = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#243047"/><circle cx="300" cy="250" r="120" fill="#7083a3"/><path d="M70 800V600Q300 280 530 600V800" fill="#7083a3"/></svg>')
 const prop = { base: '1234', add: '567', final: '1801' }
 const weapon = { name: '涅槃初翎', rarity: 's', level: 60, level_rank: 5, star: 1, square_icon: image,
   main_properties: [{ property_name: '攻击力', base: '713', classname: 'attack' }], properties: [{ property_name: '暴击率', base: '24.0%', classname: 'crit' }] }
-const equip = { name: '云岿如我', rarity: 's', level: 15, suit_icon: image, score: 42.5, comment: 'SSS',
-  main_properties: [{ short_name: '生命值', base: '2200', classname: 'hpmax' }],
-  properties: [{ property_name: '暴击伤害', base: '14.4%', classname: 'critdam', base_score: 0.8, count: 2 }] }
 const damage = { skill: { name: '蕾法爱菈·涅槃初翎', index: 0 }, result: { critDMG: 123456, expectDMG: 98765 },
   areas: { BasicArea: 3200, CriticalArea: 2.4, BoostArea: 1.5 }, usefulBuffs: [{ name: '涅槃初翎', source: '菲欧妮', type: '暴击伤害', value: 0.2 }] }
 export const character = { name_mi18n: '菲欧妮', full_name_mi18n: '菲欧妮·蕾法爱菈', rarity: 's', level: 60, rank: 1,
   role_icon: image, square_icon: image, small_square_icon: image, level_rank: 5, sub_element_str: 'fire', element_str: 'fire', avatar_profession: 1,
   skills: Array.from({ length: 6 }, () => ({ level: 12 })), get_label: () => '',
   basic_properties: Object.fromEntries(['hpmax', 'attack', 'def', 'breakstun', 'crit', 'critdam', 'elementabnormalpower', 'elementmystery', 'penratio', 'sprecover'].map(key => [key, prop])),
-  weapon, equip_final: Array.from({ length: 6 }, () => equip), damages: [damage], equip_comment: 'SSS' }
+  weapon, damages: [damage], ...driveView(makeDriveSet()) }
 const player = { nickname: '字体回归测试', level: 60, region_name: '测试服', game_uid: '000000000' }
 const partner = { Name: '菲欧妮', FullName: '菲欧妮·蕾法爱菈', ImpressionF: '合成数据：涅槃初翎与蕾法爱菈的中文显示测试。', ImpressionM: '同字号、同布局对比，数字 12345 保留原字体。' }
 const skill = { level: 12, Description: [{ Name: '蕾法爱菈的技能', description: '释放<strong>涅槃初翎</strong>，造成<strong>1234.5%</strong>伤害。检验菈、槃及强调字重。' }],

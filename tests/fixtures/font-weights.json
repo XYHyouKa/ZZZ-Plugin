@@ -84,28 +84,31 @@
       "page": "panel/card",
       "element": "drive_name",
       "selector": ".card .equip-list .box .name",
-      "css_size": "24px",
+      "css_size": "18px",
       "current_css_weight": "400",
-      "recommended_wenhei_weight": "65W",
-      "recommended_css_weight": 600
+      "recommended_wenhei_weight": "75W",
+      "recommended_css_weight": 700,
+      "layout_size_change": true
     },
     {
       "page": "panel/card",
       "element": "drive_substat_label",
       "selector": ".card .equip-list .properties:not(.main) .label",
-      "css_size": "16.8px",
+      "css_size": "15px",
       "current_css_weight": "400",
       "recommended_wenhei_weight": "55W",
-      "recommended_css_weight": 500
+      "recommended_css_weight": 500,
+      "layout_size_change": true
     },
     {
       "page": "panel/card",
       "element": "drive_main_label",
       "selector": ".card .equip-list .properties.main .label",
-      "css_size": "19.2px",
+      "css_size": "16px",
       "current_css_weight": "400",
       "recommended_wenhei_weight": "55W",
-      "recommended_css_weight": 500
+      "recommended_css_weight": 500,
+      "layout_size_change": true
     },
     {
       "page": "panel/card",

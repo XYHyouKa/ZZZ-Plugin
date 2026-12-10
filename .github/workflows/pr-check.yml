@@ -103,6 +103,9 @@ jobs:
       - name: Verify real template fonts and generate comparisons
         run: pnpm test:fonts
 
+      - name: Verify drive card layout and edge cases
+        run: pnpm test:drives
+
       - name: Upload template comparisons
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,4 +121,15 @@ jobs:
             output/fonts/index.html
             output/fonts/review.html
             output/fonts/comparison-preview.png
+          retention-days: 14
+
+      - name: Upload drive card comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-card-comparison
+          path: |
+            output/playwright/drive-card-trial/*.png
+            output/playwright/drive-card-trial/index.html
+            output/playwright/drive-card-trial/verification.json
           retention-days: 14
