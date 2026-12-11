@@ -13,6 +13,10 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const resources = path.resolve(process.env.FONT_RESOURCES || path.join(root, 'resources'))
 const output = path.resolve(process.env.FONT_OUTPUT || path.join(root, 'output/fonts/after'))
 const baseline = process.env.FONT_BASELINE === '1'
+let resourceManifest
+try { resourceManifest = JSON.parse(await readFile(path.join(resources, 'common/fonts/wenhei.json'), 'utf8')) }
+catch (error) { if (error.code !== 'ENOENT') throw error }
+const strictFontResources = !baseline || !!resourceManifest
 const plan = JSON.parse(await readFile(new URL('../tests/fixtures/font-weights.json', import.meta.url), 'utf8'))
 await mkdir(output, { recursive: true })
 
@@ -98,11 +102,15 @@ try {
         if (item.display_emphasis && parseFloat(computed.stroke) <= 0) failures.push(`${page} ${item.element}: heading emphasis missing`)
         const size = parseFloat(computed.size)
         if (Math.abs(computed.fontAscent - size * 0.85) > 1 || Math.abs(computed.fontDescent - size * 0.15) > 1) failures.push(`${page} ${item.element}: mixed font metrics are not normalized`)
-        // A numeric-only cell must retain its old numeric face; Chinese text must use the selected official weight.
-        if (/[\u2e80-\u9fff]/.test(computed.text)) {
-          if (!fonts.some(font => font.postScriptName === `HYWenHei-${item.recommended_wenhei_weight}`)) failures.push(`${page} ${item.element}: ${JSON.stringify(fonts)}`)
-          if (fonts.some(font => !font.isCustomFont)) failures.push(`${page} ${item.element}: unexpected system font fallback`)
-        }
+      }
+      // A baseline follows its own CSS weight, not the current revision's typography plan.
+      const declaresOfficialFace = computed.family.split(',')[0].trim().replace(/['"]/g, '') === 'ZZZ-WenHei'
+      const expectedFace = baseline
+        ? (declaresOfficialFace && resourceManifest?.fonts.find(font => font.weight === Number(computed.weight))?.file.replace(/\.ttf$/i, ''))
+        : `HYWenHei-${item.recommended_wenhei_weight}`
+      if (expectedFace && /[\u2e80-\u9fff]/.test(computed.text)) {
+        if (!fonts.some(font => font.postScriptName === expectedFace)) failures.push(`${page} ${item.element}: expected ${expectedFace}, got ${JSON.stringify(fonts)}`)
+        if (fonts.some(font => !font.isCustomFont)) failures.push(`${page} ${item.element}: unexpected system font fallback`)
       }
     }
     if (!baseline && page === 'panel/card') {
@@ -122,8 +130,9 @@ try {
     }
     await tab.locator('#container').screenshot({ path: path.join(output, `${page.replaceAll('/', '-')}.png`) })
   }
-  await writeFile(path.join(output, 'verification.json'), JSON.stringify({ baseline, browser: browser.version(), results, visuals, missing: [...missing] }, null, 2))
-  if (!baseline) assert.equal([...missing].filter(url => /\.ttf$/.test(url)).length, 0, 'Font resource 404')
+  await writeFile(path.join(output, 'verification.json'), JSON.stringify({ baseline, officialFontVersion: resourceManifest?.version || null,
+    fontResourceChecks: strictFontResources ? 'required' : 'legacy-comparison', browser: browser.version(), results, visuals, missing: [...missing] }, null, 2))
+  if (strictFontResources) assert.equal([...missing].filter(url => /\.ttf$/.test(url)).length, 0, 'Font resource 404')
   if (!baseline) {
     const beforeFile = path.join(root, 'output/fonts/before/verification.json')
     let before
@@ -141,7 +150,7 @@ try {
   assert.deepEqual(failures, [], 'Actual template font regressions')
   if (!baseline) {
     for (const [directory, filename, beforeLabel] of [
-      ['before', 'index.html', '原始印品鸿蒙体'],
+      ['before', 'index.html', '修改前 · PR 基线'],
       ['review-before', 'review.html', '文黑初版：优化前']
     ]) {
       const beforeDirectory = path.join(root, 'output/fonts', directory)
@@ -149,7 +158,7 @@ try {
         const image = async (directory, page) => `data:image/png;base64,${(await readFile(path.join(directory, `${page.replaceAll('/', '-')}.png`))).toString('base64')}`
         const before = await image(beforeDirectory, 'panel/card')
         const after = await image(output, 'panel/card')
-        let comparison = '<!doctype html><html lang="zh"><meta charset="utf-8"><title>ZZZ 模板字体前后对比</title><style>body{margin:24px;background:#151a24;color:#eef2fa;font:18px system-ui}section{margin:32px 0}.pair,header{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}img{width:100%;display:block}h3{margin:8px 0}#preview{width:1692px;padding:12px;background:#151a24}#preview .pair{grid-template-columns:840px 840px}#preview .crop{height:805px;overflow:hidden}</style><h1>实际模板 · 字体与垂直对齐优化</h1><p>相同字号、合成数据、占位头像；保留原数字字体，统一混排度量，主标题使用 85W 与轻描边。</p><p><a style="color:#a9ccff" href="index.html">与原始印品比较</a> · <a style="color:#a9ccff" href="review.html">与文黑初版比较</a></p>'
+        let comparison = '<!doctype html><html lang="zh"><meta charset="utf-8"><title>ZZZ 模板字体前后对比</title><style>body{margin:24px;background:#151a24;color:#eef2fa;font:18px system-ui}section{margin:32px 0}.pair,header{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}img{width:100%;display:block}h3{margin:8px 0}#preview{width:1692px;padding:12px;background:#151a24}#preview .pair{grid-template-columns:840px 840px}#preview .crop{height:805px;overflow:hidden}</style><h1>实际模板 · 字体与布局对比</h1><p>相同合成数据、占位头像；各版本使用各自的中文字体，保留原数字字体。</p><p><a style="color:#a9ccff" href="index.html">与 PR 基线比较</a> · <a style="color:#a9ccff" href="review.html">与文黑初版比较</a></p>'
         const header = `<header><h3>${beforeLabel}</h3><h3>优化后 · 官方 9.00</h3></header>`
         comparison += `<section id="preview">${header}<div class="pair"><div class="crop"><img src="${before}"></div><div class="crop"><img src="${after}"></div></div></section>`
         for (const page of pages) comparison += `<section><h2>${page}</h2>${header}<div class="pair"><img src="${await image(beforeDirectory, page)}"><img src="${await image(output, page)}"></div></section>`

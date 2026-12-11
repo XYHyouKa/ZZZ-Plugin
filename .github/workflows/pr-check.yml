@@ -85,6 +85,7 @@ jobs:
         run: |
           mkdir -p output/fonts/before-source
           git archive "$BASE_SHA" resources | tar -x -C output/fonts/before-source
+          node scripts/prepare-font-baseline.mjs output/fonts/before-source/resources
           pnpm exec sass output/fonts/before-source/resources:output/fonts/before-source/resources --no-error-css
           pnpm test:fonts
 
@@ -96,7 +97,7 @@ jobs:
         run: |
           mkdir -p output/fonts/review-before-source
           git archive 0760c1d9d6f55d63e112ab2aed6f0fc15873653d resources | tar -x -C output/fonts/review-before-source
-          cp resources/common/fonts/HYWenHei-*W.ttf output/fonts/review-before-source/resources/common/fonts/
+          node scripts/prepare-font-baseline.mjs output/fonts/review-before-source/resources
           pnpm exec sass output/fonts/review-before-source/resources:output/fonts/review-before-source/resources --no-error-css
           pnpm test:fonts
 
