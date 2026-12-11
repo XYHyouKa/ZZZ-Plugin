@@ -35,6 +35,10 @@ pnpm test:fonts
 
 Windows 可将 `FONT_BROWSER` 设为已有 Edge 的可执行文件路径，复用浏览器。验证通过 `art-template` 执行原 HTML 的继承、循环、条件和局部模板，使用合成账号/战斗数据及占位头像，不调用游戏账号接口。截图及浏览器实际字体记录写入被忽略的 `output/fonts/after/`。
 
-PR CI 渲染原始基准、文黑初版 `0760c1d` 与优化后的 15 个真实模板，通过 Chromium DevTools 检查 71 项计算字重、中文实际字体、混排度量、原数字字体和字体路径。同时检查 8 组笔画/图标中心偏差不超过 1.25 CSS px，并用真实浏览器截图确认标题比 75W 对照增加至少 12% 的可见笔画覆盖量。前后截图、`index.html`（原始字体对比）、`review.html`（文黑初版对比）与 JSON 记录保存为 `font-template-comparison` artifact。该工作流只验证，不合并或发布运行分支。
+PR CI 渲染 PR 基准、文黑初版 `0760c1d` 与当前提交的 15 个真实模板，通过 Chromium DevTools 检查 71 项计算字重、中文实际字体、混排度量、原数字字体和字体路径。同时检查 8 组笔画/图标中心偏差不超过 1.25 CSS px，并用真实浏览器截图确认标题比 75W 对照增加至少 12% 的可见笔画覆盖量。前后截图、`index.html`（PR 基线对比）、`review.html`（文黑初版对比）与 JSON 记录保存为 `font-template-comparison` artifact。该工作流只验证，不合并或发布运行分支。
+
+归档后先运行 `node scripts/prepare-font-baseline.mjs <归档的 resources 目录>`。脚本按归档版本自己的 `wenhei.json` 准备字体，优先复用当前缓存中哈希一致的文件；版本或内容不一致时从归档清单的地址获取并校验。不会把当前字体版本直接覆盖到旧基线。
+
+含官方字体清单的基线也必须没有字体 404，并按其自身 CSS 字重验证实际中文字体。没有清单的早期模板保留原样，允许记录当时已知的后备路径 404，供历史对照。`verification.json` 的 `fontResourceChecks` 区分严格检查与旧版对照。
 
 驱动盘卡片的语义与布局验证见 [drive-cards.md](drive-cards.md)。
